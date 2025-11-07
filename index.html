@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orcas: Los Depredadores Supremos del Océano</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos generales */
+        :root {
+            --primary: #1a365d;
+            --secondary: #2d3748;
+            --accent: #3182ce;
+            --light: #e2e8f0;
+            --dark: #2d3748;
+            --text: #2d3748;
+            --white: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f7fafc;
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Encabezado */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            padding: 80px 0 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        header p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .cta-button:hover {
+            background-color: #2c5aa0;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        /* Secciones */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary);
+            font-size: 2.5rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+        
+        /* Tarjetas de contenido */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .card-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .card:hover .card-img img {
+            transform: scale(1.1);
+        }
+        
+        .card-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .card p {
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        
+        .card-icon {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+        
+        /* Sección de datos curiosos */
+        .facts-section {
+            background-color: var(--light);
+        }
+        
+        .fact-item {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--accent);
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .fact-icon {
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .fact-content h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        /* Sección de ecotipos */
+        .ecotypes-section {
+            background: linear-gradient(135deg, #1a365d 0%, #2d3748 100%);
+            color: var(--white);
+        }
+        
+        .ecotypes-section .section-title {
+            color: var(--white);
+        }
+        
+        .ecotype-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .ecotype-card h3 {
+            color: var(--white);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        /* Sección de conservación */
+        .conservation-section {
+            background-color: var(--light);
+        }
+        
+        .threats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .threat-item {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .threat-icon {
+            font-size: 2.5rem;
+            color: #e53e3e;
+            margin-bottom: 15px;
+        }
+        
+        /* Sección de investigación */
+        .research-section {
+            background: linear-gradient(135deg, #1a365d 0%, #2d3748 100%);
+            color: var(--white);
+        }
+        
+        .research-section .section-title {
+            color: var(--white);
+        }
+        
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .research-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .research-card h3 {
+            color: var(--white);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 50px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-column p, .footer-column a {
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column a:hover {
+            color: var(--white);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+        
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease forwards;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .fact-item {
+                flex-direction: column;
+            }
+            
+            .fact-icon {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Encabezado -->
+    <header>
+        <div class="container">
+            <div class="header-content fade-in">
+                <h1>Orcas: Los Depredadores Supremos</h1>
+                <p>Descubre el fascinante mundo de las orcas, sus complejas sociedades, estrategias de caza y la importancia de su conservación</p>
+                <a href="#caracteristicas" class="cta-button">Explorar el Mundo de las Orcas</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sección de características principales -->
+    <section id="caracteristicas">
+        <div class="container">
+            <h2 class="section-title">Características Principales</h2>
+            <div class="content-grid">
+                <div class="card fade-in">
+                    <div class="card-img">
+                        <img src="https://i.pinimg.com/736x/05/2b/ba/052bbae3b8f20b9bcfce305b4ed79988.jpg" alt="Anatomía de la orca">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-icon">
+                            <i class="fas fa-fish"></i>
+                        </div>
+                        <h3>Anatomía y Fisiología</h3>
+                        <p>Las orcas son los miembros más grandes de la familia de los delfines. Los machos pueden alcanzar hasta 9 metros de longitud y pesar más de 5 toneladas, mientras que las hembras son ligeramente más pequeñas.</p>
+                    </div>
+                </div>
+                
+                <div class="card fade-in">
+                    <div class="card-img">
+                        <img src="https://i.pinimg.com/736x/db/ae/46/dbae46d65b12d7e71378fa20b0855e2e.jpg" alt="Orca saltando">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-icon">
+                            <i class="fas fa-water"></i>
+                        </div>
+                        <h3>Adaptaciones al Medio Acuático</h3>
+                        <p>Su cuerpo hidrodinámico, aleta dorsal (que en machos puede alcanzar 1.8 metros) y potente cola les permiten alcanzar velocidades de hasta 55 km/h. Su piel negra y blanca funciona como camuflaje.</p>
+                    </div>
+                </div>
+                
+                <div class="card fade-in">
+                    <div class="card-img">
+                        <img src="https://i.pinimg.com/1200x/53/15/d8/5315d8c4c4ac7436b71e9652b84aa8f1.jpg" alt="Cerebro de orca">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>Inteligencia y Comunicación</h3>
+                        <p>Poseen el segundo cerebro más grande entre los mamíferos marinos. Utilizan un sofisticado sistema de ecolocalización y dialectos vocales únicos que se transmiten de generación en generación.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de ecotipos -->
+    <section class="ecotypes-section">
+        <div class="container">
+            <h2 class="section-title">Ecotipos de Orcas en el Mundo</h2>
+            
+            <div class="ecotype-card fade-in">
+                <h3><i class="fas fa-map-marker-alt"></i> Orcas Residentes</h3>
+                <p>Viven en áreas costeras y se alimentan principalmente de pescado, especialmente salmón. Forman grupos matriarcales estables con vínculos familiares muy fuertes. Se encuentran en el Pacífico Nororiental.</p>
+            </div>
+            
+            <div class="ecotype-card fade-in">
+                <h3><i class="fas fa-map-marker-alt"></i> Orcas Transitorias</h3>
+                <p>Son nómadas y se especializan en la caza de mamíferos marinos como focas, leones marinos e incluso ballenas. Son más silenciosas durante la caza para no alertar a sus presas.</p>
+            </div>
+            
+            <div class="ecotype-card fade-in">
+                <h3><i class="fas fa-map-marker-alt"></i> Orcas Marítimas</h3>
+                <p>Habitan en aguas profundas lejos de la costa y se alimentan principalmente de tiburones y peces. Son las menos estudiadas debido a su hábitat remoto.</p>
+            </div>
+            
+            <div class="ecotype-card fade-in">
+                <h3><i class="fas fa-map-marker-alt"></i> Orcas Tipo A, B, C y D en la Antártida</h3>
+                <p>La Antártida alberga al menos cuatro ecotipos distintos que difieren en tamaño, coloración, comportamiento alimenticio y distribución.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de estructura social -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Estructura Social y Comportamiento</h2>
+            <div class="content-grid">
+                <div class="card fade-in">
+                    <div class="card-img">
+                        <img src="https://i.pinimg.com/736x/25/49/ac/2549ac884a8716badc8c73652c928683.jpg" alt="Manada de orcas">
+                    </div>
+                    <div class="card-content">
+                        <h3>Manadas Matriarcales</h3>
+                        <p>Las orcas viven en grupos familiares liderados por la hembra más anciana. Estos grupos pueden permanecer unidos durante generaciones, con vínculos que duran toda la vida.</p>
+                    </div>
+                </div>
+                
+                <div class="card fade-in">
+                    <div class="card-img">
+                        <img src="https://i.pinimg.com/1200x/1c/2e/c3/1c2ec35e05aedd9d72eb37e68de8d070.jpg" alt="Orcas cazando">
+                    </div>
+                    <div class="card-content">
+                        <h3>Técnicas de Caza Cooperativa</h3>
+                        <p>Desarrollan estrategias de caza complejas que varían según la presa. Desde crear olas para desalojar focas de témpanos de hielo hasta vararse intencionalmente para capturar crías de león marino.</p>
+                    </div>
+                </div>
+                
+                <div class="card fade-in">
+                    <div class="card-img">
+                        <img src="https://i.pinimg.com/1200x/5f/6b/9b/5f6b9bab27052d03dad37c0c3d2ebbc7.jpg" alt="Orcas comunicándose">
+                    </div>
+                    <div class="card-content">
+                        <h3>Cultura y Transmisión de Conocimientos</h3>
+                        <p>Cada grupo tiene dialectos vocales únicos, técnicas de caza específicas y tradiciones que se transmiten de madres a crías, evidenciando la existencia de culturas distintas entre poblaciones.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de datos curiosos -->
+    <section class="facts-section">
+        <div class="container">
+            <h2 class="section-title">Datos Curiosos y Poco Conocidos</h2>
+            
+            <div class="fact-item fade-in">
+                <div class="fact-icon">
+                    <i class="fas fa-female"></i>
+                </div>
+                <div class="fact-content">
+                    <h3>Menopausia Excepcional</h3>
+                    <p>Las orcas son una de las tres únicas especies (junto con humanos y calderones) que experimentan menopausia. Las hembras pueden vivir décadas después de dejar de reproducirse, desempeñando un papel crucial como "abuelas" que transmiten conocimientos y ayudan en la crianza.</p>
+                </div>
+            </div>
+            
+            <div class="fact-item fade-in">
+                <div class="fact-icon">
+                    <i class="fas fa-language"></i>
+                </div>
+                <div class="fact-content">
+                    <h3>Dialectos Regionales</h3>
+                    <p>Cada manada de orcas residentes tiene su propio "dialecto" de sonidos, que es distintivo y permite a los investigadores identificar diferentes grupos solo por sus vocalizaciones. Los dialectos se aprenden culturalmente y no genéticamente.</p>
+                </div>
+            </div>
+            
+            <div class="fact-item fade-in">
+                <div class="fact-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <div class="fact-content">
+                    <h3>Longevidad Extrema</h3>
+                    <p>Las orcas son uno de los mamíferos más longevos. Las hembras pueden vivir hasta 90 años o más, mientras que los machos generalmente viven alrededor de 50-60 años. La orca más longeva registrada, conocida como Granny (J2), se estima que vivió aproximadamente 105 años.</p>
+                </div>
+            </div>
+            
+            <div class="fact-item fade-in">
+                <div class="fact-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <div class="fact-content">
+                    <h3>Dietas Especializadas</h3>
+                    <p>Los diferentes ecotipos de orcas tienen dietas tan especializadas que prácticamente no se superponen. Esta especialización alimentaria es uno de los factores que impide el apareamiento entre ecotipos, contribuyendo a su divergencia genética.</p>
+                </div>
+            </div>
+            
+            <div class="fact-item fade-in">
+                <div class="fact-icon">
+                    <i class="fas fa-bed"></i>
+                </div>
+                <div class="fact-content">
+                    <h3>Sueño Unihemisférico</h3>
+                    <p>Como todos los cetáceos, las orcas duermen con solo la mitad de su cerebro a la vez, manteniendo la otra mitad alerta para respirar y mantenerse consciente de posibles peligros. Pueden nadar mientras duermen.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de conservación -->
+    <section class="conservation-section">
+        <div class="container">
+            <h2 class="section-title">Conservación y Amenazas</h2>
+            
+            <div class="threats-grid">
+                <div class="threat-item fade-in">
+                    <div class="threat-icon">
+                        <i class="fas fa-vial"></i>
+                    </div>
+                    <h3>Contaminación Química</h3>
+                    <p>Los PCB y otros contaminantes se acumulan en los tejidos grasos de las orcas, afectando su sistema inmunológico y reproductivo.</p>
+                </div>
+                
+                <div class="threat-item fade-in">
+                    <div class="threat-icon">
+                        <i class="fas fa-ship"></i>
+                    </div>
+                    <h3>Tráfico Marítimo</h3>
+                    <p>El ruido de los barcos interfiere con su ecolocalización y comunicación, dificultando la caza y la cohesión social.</p>
+                </div>
+                
+                <div class="threat-item fade-in">
+                    <div class="threat-icon">
+                        <i class="fas fa-fish"></i>
+                    </div>
+                    <h3>Disminución de Presas</h3>
+                    <p>La sobrepesca reduce la disponibilidad de alimento, especialmente para las poblaciones que dependen de especies específicas como el salmón.</p>
+                </div>
+                
+                <div class="threat-item fade-in">
+                    <div class="threat-icon">
+                        <i class="fas fa-water"></i>
+                    </div>
+                    <h3>Cambio Climático</h3>
+                    <p>La alteración de los ecosistemas marinos afecta la distribución de sus presas y modifica sus patrones migratorios.</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 50px; text-align: center;">
+                <h3 style="margin-bottom: 20px;">Esfuerzos de Conservación</h3>
+                <p>Varias organizaciones trabajan en la protección de las orcas mediante la creación de áreas marinas protegidas, regulación del tráfico marítimo, reducción de contaminantes y programas de rescate y rehabilitación.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de investigación y estudios -->
+    <section class="research-section">
+        <div class="container">
+            <h2 class="section-title">Investigación y Estudios Científicos</h2>
+            
+            <div class="research-grid">
+                <div class="research-card fade-in">
+                    <h3><i class="fas fa-microscope"></i> Métodos de Investigación</h3>
+                    <p>Los científicos utilizan diversas técnicas para estudiar a las orcas, incluyendo fotoidentificación (basada en marcas únicas en sus aletas dorsales), seguimiento por satélite, análisis acústico y estudios genéticos. Estos métodos han revelado información crucial sobre sus patrones migratorios, estructura social y estado de salud.</p>
+                </div>
+                
+                <div class="research-card fade-in">
+                    <h3><i class="fas fa-dna"></i> Descubrimientos Genéticos</h3>
+                    <p>Los estudios genéticos han demostrado que los diferentes ecotipos de orcas han estado genéticamente aislados durante miles de años, posiblemente cientos de miles. Esta divergencia es tan significativa que algunos científicos sugieren que podrían estar en proceso de convertirse en especies separadas.</p>
+                </div>
+                
+                <div class="research-card fade-in">
+                    <h3><i class="fas fa-heart"></i> Salud y Medicina Veterinaria</h3>
+                    <p>La investigación sobre la salud de las orcas silvestres ha revelado cómo los contaminantes afectan su sistema endocrino e inmunológico. Los veterinarios también han desarrollado técnicas innovadoras para tratar a orcas varadas o enfermas, aunque el tratamiento de cetáceos en la naturaleza presenta enormes desafíos.</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 40px; text-align: center;">
+                <h3 style="margin-bottom: 20px;">Poblaciones Emblemáticas en Peligro</h3>
+                <p>La población de orcas residentes del sur, que habita en las aguas entre Vancouver y Seattle, está en peligro crítico de extinción, con menos de 75 individuos restantes. Su supervivencia está estrechamente ligada a la recuperación de las poblaciones de salmón chinook, su principal fuente de alimento.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Sobre las Orcas</h3>
+                    <p>Las orcas (Orcinus orca) son cetáceos odontocetos pertenecientes a la familia Delphinidae. Son depredadores supremos que habitan en todos los océanos del mundo.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Recursos Adicionales</h3>
+                    <a href="#">Organizaciones de conservación</a>
+                    <a href="#">Investigaciones científicas</a>
+                    <a href="#">Documentales recomendados</a>
+                    <a href="#">Cómo ayudar</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <a href="#">Información para educadores</a>
+                    <a href="#">Prensa y medios</a>
+                    <a href="#">Colaboraciones</a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; Informacion sobre Las Orcas</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animación de aparición al hacer scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeInOnScroll = function() {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.style.opacity = "1";
+                        element.style.transform = "translateY(0)";
+                    }
+                });
+            };
+            
+            // Establecer estado inicial
+            fadeElements.forEach(element => {
+                element.style.opacity = "0";
+                element.style.transform = "translateY(20px)";
+                element.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+            });
+            
+            window.addEventListener('scroll', fadeInOnScroll);
+            fadeInOnScroll(); // Ejecutar una vez al cargar la página
+        });
+    </script>
+</body>
+</html>
